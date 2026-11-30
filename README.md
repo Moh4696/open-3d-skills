@@ -8,14 +8,14 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f?style=flat" alt="MIT License" /></a>
   &nbsp;
-  <img src="https://img.shields.io/badge/skills-8-e8642c?style=flat" alt="8 skills" />
+  <img src="https://img.shields.io/badge/skills-9-e8642c?style=flat" alt="9 skills" />
   &nbsp;
   <img src="https://img.shields.io/badge/agents-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20Gemini%20%C2%B7%20OpenCode-24292f?style=flat" alt="Works with Claude Code, Codex, Cursor, Gemini CLI and OpenCode" />
   &nbsp;
   <a href="https://github.com/Moh4696/open-3d-skills/actions/workflows/check.yml"><img src="https://github.com/Moh4696/open-3d-skills/actions/workflows/check.yml/badge.svg" alt="Checks" /></a>
 </p>
 
-**Open 3D Skills** are eight agent skills for building 3D and animated websites: real-time three.js scenes built from code, scroll-scrubbed films, transparent video that plays in Safari, characters that follow the cursor, exploded views of machines, and the AI image and video work behind them. They also teach the agent to check its work in real browsers and to record it as a smooth 60 fps video.
+**Open 3D Skills** are nine agent skills for building 3D and animated websites: real-time three.js scenes built from code, scroll-scrubbed films, transparent video that plays in Safari, characters that follow the cursor, exploded views of machines, fast product reels that cut one model through render looks, and the AI image and video work behind them. They also teach the agent to check its work in real browsers and to record it as a smooth 60 fps video.
 
 Every technique here was used to build a real site first, and every script was run on real footage before it went in.
 
@@ -34,7 +34,11 @@ Every technique here was used to build a real site first, and every script was r
   </tr>
 </table>
 
-<sub>The pavilion is the starter scene in <code>threejs-scene</code>; the motor is the demo in <code>exploded-view</code>. Both are built entirely from code: no model files, no textures to download.</sub>
+<p align="center">
+  <img src="examples/motor-reel.webp" alt="The same motor as a 4.6 second product reel: a coral light box, a push-in, a mono studio with a mirror floor where the paint swaps from blue to black, red, white, orange and graphite behind a scan line while glass slabs with section drawings slide in, then a wireframe that draws itself on, breaks into dust, re-forms and turns solid as the coral box builds behind it. Recorded with frame-capture." width="384" />
+</p>
+
+<sub>The pavilion is the starter scene in <code>threejs-scene</code>; the motor is the demo in <code>exploded-view</code>, and again in <code>render-reel</code>. All of it is built from code: no model files, no textures to download.</sub>
 
 ## Install
 
@@ -42,7 +46,7 @@ Every technique here was used to build a real site first, and every script was r
 npx skills add Moh4696/open-3d-skills
 ```
 
-That installs with the [`npx skills`](https://github.com/vercel-labs/skills) CLI, the open installer for agent skills. It asks which of the eight skills you want, which agents to install them for (Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Antigravity and dozens more) and whether they are for this project or every project. Start a new agent session afterwards.
+That installs with the [`npx skills`](https://github.com/vercel-labs/skills) CLI, the open installer for agent skills. It asks which of the nine skills you want, which agents to install them for (Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Antigravity and dozens more) and whether they are for this project or every project. Start a new agent session afterwards.
 
 ```bash
 npx skills add Moh4696/open-3d-skills -g -y                       # all skills, all your agents, every project, no questions
@@ -103,7 +107,7 @@ gemini extensions install https://github.com/Moh4696/open-3d-skills
 curl -fsSL https://raw.githubusercontent.com/Moh4696/open-3d-skills/main/install.sh | bash
 ```
 
-It installs all eight skills for every coding agent it finds (Claude Code, Codex, Cursor, Gemini CLI, and OpenCode, which also reads Claude Code's folder). It clones the repo to `~/.open-3d-skills` and links the skills from there, so running it again updates them. From a clone you can choose:
+It installs all nine skills for every coding agent it finds (Claude Code, Codex, Cursor, Gemini CLI, and OpenCode, which also reads Claude Code's folder). It clones the repo to `~/.open-3d-skills` and links the skills from there, so running it again updates them. From a clone you can choose:
 
 ```bash
 git clone https://github.com/Moh4696/open-3d-skills && cd open-3d-skills
@@ -128,13 +132,14 @@ Each skill is a plain folder with a `SKILL.md`, so any agent that supports Agent
 | [`alpha-cutout`](skills/alpha-cutout) | Transparent video from clips shot on a key plate: per-frame plate measurement, edge unmixing, outputs for every browser including Safari | Plate builder, keyer (stacked-alpha MP4, VP9 alpha, WebP frames), WebGL alpha video player |
 | [`cursor-rig`](skills/cursor-rig) | A painted character whose head follows the cursor, built as a grid of poses on one fixed body, with live blinks | Rig builder (alignment, even steps, flow in-betweens) and a spring-driven canvas player |
 | [`exploded-view`](skills/exploded-view) | Interactive explainers of how machines work: staged explode, x-ray, section cut, labels with leader lines, picking | `explode.js` and the motor demo above |
+| [`render-reel`](skills/render-reel) | Fast "3D motion in process" product reels: one model through a coral light box, a mono studio with a mirror floor, finish swaps beside sliding glass spec slabs, and a wireframe that draws on, breaks into dust and turns solid, timed beat for beat to a reference reel | `reel.js` kit, the motor reel above, and a script that reads any reference video into contact sheets, cuts and a pace chart |
 | [`site-check`](skills/site-check) | Checks a 3D or animated page in headless Chromium and WebKit at three sizes: frame time, draw calls, errors, blank canvases, overflow, reduced motion | A checker that writes a report and a contact sheet, and a Range-capable local server |
 | [`frame-capture`](skills/frame-capture) | Frame-exact 60 fps video of any page by running it on a virtual clock; labelled side-by-side or stacked comparisons | Recorder, comparison builder, local server |
 
 ## How they work together
 
 1. **Plan.** `motion-assets` writes the concept, the asset list, every prompt and the cost, and waits for a yes before spending anything.
-2. **Make.** `threejs-scene` builds what should be real-time. `scroll-film`, `alpha-cutout` and `cursor-rig` turn generated clips into page motion. `exploded-view` takes a machine apart.
+2. **Make.** `threejs-scene` builds what should be real-time. `scroll-film`, `alpha-cutout` and `cursor-rig` turn generated clips into page motion. `exploded-view` takes a machine apart. `render-reel` cuts a model into a fast product reel timed to a reference.
 3. **Check.** `site-check` shoots every state in real browsers and fails on errors, blank canvases and broken phone layouts.
 4. **Show it.** `frame-capture` records the result as a smooth video for X, YouTube or a client, and builds before-and-after comparisons.
 
@@ -145,7 +150,7 @@ The skills are instructions; their scripts need:
 - **Node 22.20+** for `npx skills` and the repo's own checks. The browser code has no build step.
 - **Python 3.9+** with `pip install -r requirements.txt` (Playwright, Pillow, NumPy, OpenCV), then `python3 -m playwright install chromium webkit`.
 - **ffmpeg** on your PATH.
-- An image and video generation service (any) for `motion-assets`, `alpha-cutout`, `cursor-rig` and `scroll-film`. `threejs-scene`, `exploded-view`, `site-check` and `frame-capture` need none.
+- An image and video generation service (any) for `motion-assets`, `alpha-cutout`, `cursor-rig` and `scroll-film`. `threejs-scene`, `exploded-view`, `render-reel`, `site-check` and `frame-capture` need none.
 
 Nothing is installed behind your back and no API keys are stored by the skills.
 

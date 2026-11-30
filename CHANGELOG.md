@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0 (unreleased)
+
+- New skill `render-reel`: short "3D motion in process" product reels. One model cut through a coral light box, a mono studio with a blurred mirror floor, finish swaps with a scan line beside sliding glass slabs, and a wireframe that draws on, dissolves into a point cloud, re-forms and materialises back into a solid while a stepped light box builds. `reel.js` kit (orbit camera keys with speed ramps and cuts, studio environments, mirror floors, light box, wireframe, point cloud, finish sweep, materialise, slab stack, bloom and grade), a 4.64 s motor reel demo, and `study_reference.py`, which reads any reference video into contact sheets, cuts and a motion, brightness and colour chart with each shot's pace.
+
 ## 1.0.0 (2026-10-31)
 
 First release: eight skills for 3D and animated websites.
